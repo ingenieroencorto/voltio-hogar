@@ -527,3 +527,13 @@ ul, ol { padding-left: 1.2em; }
 .muted { color: var(--muted-light); }
 .section--dark .muted, .section--dark2 .muted { color: var(--muted-dark); }
 .placeholder-note { font-size: .8rem; font-family: var(--f-head); letter-spacing: .06em; color: var(--brown); background: var(--tag-bg); padding: .1rem .4rem; border-radius: 3px; }
+
+/* ---------- Rango de precio ---------- */
+.tier { display: flex; align-items: center; gap: .8rem; padding: .7rem .85rem; border: 1px solid var(--cream-3); border-radius: var(--r); background: var(--cream); }
+.tier__dots { display: inline-flex; gap: 2px; font-family: var(--f-head); font-weight: 700; font-size: 1.35rem; line-height: 1; letter-spacing: 0; }
+.tier__d { color: var(--line-light); }
+.tier__d.on { color: var(--brown); }
+.tier__txt { display: grid; line-height: 1.25; }
+.tier__txt strong { font-family: var(--f-head); font-size: 1rem; }
+.tier__txt small { font-size: .78rem; color: var(--muted-light); }
+.pick .tier { justify-self: start; }
