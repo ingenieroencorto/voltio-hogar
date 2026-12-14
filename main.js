@@ -191,7 +191,7 @@
       }).catch(function () {
         if (status) {
           status.className = "form-status form-status--error";
-          status.textContent = "No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp.";
+          status.textContent = "No se pudo enviar. Inténtalo de nuevo o escríbenos a holavoltiohogar@gmail.com.";
           status.focus();
         }
       }).then(function () {
