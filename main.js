@@ -7,12 +7,11 @@
   document.documentElement.classList.remove("no-js");
 
   /* ---------- Configuración ----------
-     Cuando tengas un servicio de formularios (Formspree, Netlify Forms,
-     Getform, etc.), pon aquí las URL. Mientras digan "PENDIENTE", los
-     formularios se validan y muestran el mensaje de éxito sin enviar nada. */
+     Los formularios se envían al correo de Voltio Hogar mediante FormSubmit.
+     Si algún día cambias de correo o de servicio, cambia estas URL. */
   var CONFIG = {
-    contactEndpoint: "PENDIENTE",
-    newsletterEndpoint: "PENDIENTE"
+    contactEndpoint: "https://formsubmit.co/ajax/holavoltiohogar@gmail.com",
+    newsletterEndpoint: "https://formsubmit.co/ajax/holavoltiohogar@gmail.com"
   };
 
   /* ---------- Año en el pie ---------- */
@@ -139,10 +138,22 @@
     if (!endpoint || endpoint === "PENDIENTE") {
       return new Promise(function (resolve) { setTimeout(resolve, 500); });
     }
+    var data = {};
+    new FormData(form).forEach(function (v, k) {
+      if (k === "sitio_web") return;
+      data[k] = v === "on" ? "Sí" : v;
+    });
+    var isNews = form.dataset.form === "newsletter";
+    data._subject = isNews ? "Nueva suscripción al boletín · Voltio Hogar" : "Nueva solicitud de asesoría · Voltio Hogar";
+    data._template = "table";
+    data._captcha = "false";
+    data.pagina = window.location.href;
+    if (data.correo) data._replyto = data.correo;
+    if (data.email) data._replyto = data.email;
     return fetch(endpoint, {
       method: "POST",
-      headers: { "Accept": "application/json" },
-      body: new FormData(form)
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
     }).then(function (r) { if (!r.ok) throw new Error("Error " + r.status); });
   };
 
